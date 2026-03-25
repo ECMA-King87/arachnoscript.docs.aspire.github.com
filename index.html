@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ArachnoScript (v2.0)</title>
+  <link href="./index.css" rel="stylesheet">
+  <link href="./highlight/styles/default.min.css" rel="stylesheet">
+  <link rel="shortcut icon" href="aspire.jpg" type="image/x-icon">
+</head>
+
+<body>
+  <div id="header">
+    <div> ArachnoScript (v2.0) </div>
+    <div> Aspire </div>
+  </div>
+
+  <div id="main">
+    <div id="container">
+      <div class="card">
+        <div>
+          I am glad to say that ArachnoScript which had its 1st public release on January 3rd of 2026 (v0.1), is about to
+          get its 2nd release v0.2.
+
+          ArachnoScript is a backend focused language that inherits syntax and semantics from JavaScript.
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>The History of ArachnoScript</h3>
+        <p>
+          ArachnoScript was initially intended to be "another" frontend UI library similar to React but without all the
+          'horror' as I may have called it. The library was to be called Verdex (Virtual DOM EXtension), but somehow I
+          spelled it with an 'e' instead of 'i' (Virdex). Later on I wanted to make it a full-fledged language as building
+          a UI library like React was impossible (to understand).
+        </p>
+        <p>
+          As I went deeper into language design, I forgot about the UI library. Soon I decided to rename the language; that
+          was when ArachnoScript was born. My reason for the name will remain untold until some time in the future, when I
+          resume this other project that I abandoned, 'WebOS'.
+        </p>
+        <p>
+          ArachnoScript shares a lot of similarities with JavaScript primarily because JS is my favorite language, and also
+          so as to maintain familiarity for web developers trying to build a web app with the UI library Verdex. There are
+          many similarities and differences.
+        </p>
+        <p>
+          ArachnoScript was built from scratch with its own parser and runtime. v0.1 and v0.2 are interpreted releases and,
+          based on benchmarks I ran, AS is currently much slower than JS. v0.3 will include a VM (Virtual Machine) for AS.
+          The VM will significantly improve speed as its compiler will do optimizations and there will be less overhead at
+          runtime.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>ArachnoScript Features</h3>
+        <ul>
+          <li>ArachnoScript is focused mainly on backend development.</li>
+          <li>It currently has an experimental UI library for web apps as of v0.1. v0.2 promises a more stable and feature rich UI library.</li>
+          <li>It currently supports async / await. v0.2 promises service workers and coroutines.</li>
+          <li>ArachnoScript supports many of JavaScript's syntax with a touch of its own.</li>
+          <li>ArachnoScript has about 13 data types.</li>
+          <li>ArachnoScript supports JavaScript's single line comments and its own doc comments that start with '$' and end at the end of the line or with another dollar sign.</li>
+          <li>v0.2 offers a more powerful standard library for AS with better error messages.</li>
+          <li>AS's built-in functions are called 'macros' and the standard library includes many macros (macros are regarded as unsafe).</li>
+          <li>AS does not allow prototype modification.</li>
+          <li>Arrays, classes, instances, and objects are different data types in AS.</li>
+          <li>In v0.1 the `private` and `public` keywords were no-ops and had no effect on class members; v0.2 will deliver concrete member accessibility.</li>
+          <li>AS fully supports inheritance and aims for cross-platform compatibility.</li>
+          <li>v0.1 ships with a weak and experimental REPL. v0.2 might not include a REPL; if it does, it will be low priority.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>ArachnoScript Syntax</h3>
+
+        <h4>Variable Declarations:</h4>
+        <p>Mutable variables are declared with the 'spawn' keyword.</p>
+        <pre><code class="hljs">spawn name = "ECMA King";</code></pre>
+
+        <p>Constants are declared with 'immortal' in front.</p>
+        <pre><code class="hljs">immortal spawn name = "ECMA King";</code></pre>
+
+        <p>Mutable and local-scoped variables:</p>
+        <pre><code class="hljs">var a = 0;</code></pre>
+
+        <h4>Control Flow:</h4>
+        <pre><code class="hljs">// if-else block
+
+if (true) {}
+
+else if (false) {}
+
+else true;
+
+// switch cases
+
+switch (true) {
+  case true: break;
+  default:
+}
+
+// match expressions
+
+match (100) {
+  100 =&gt; true,
+}
+</code></pre>
+
+        <h4>Loops:</h4>
+        <pre><code class="hljs">// traditional for loop
+for (i = 0; i &lt; 10; i++) {}
+
+// while loops
+while (true) { break; }
+do { break; } while (true);
+
+// for..in loops
+for (immortal spawn key in object) {}
+
+// for..of loops
+for (immortal spawn value of object) {}</code></pre>
+
+        <p>It's all the same for function statements, function expressions, and arrow functions.</p>
+
+        <h4>Comments:</h4>
+        <pre><code class="hljs">// line comment
+// $ doc comment $ ends with another dollar sign or at end of line</code></pre>
+
+        <h4>globalThis:</h4>
+        <p>globalThis is a keyword used in member expressions to access variables and other declarations at the top level of the current script.</p>
+        <pre><code class="hljs">var obj={}; globalThis.obj; // {}
+globalThis.obj=0; obj; // 0
+globalThis.abc; // undefined
+var abc=123; globalThis.abc; // 123</code></pre>
+
+        <h4>Type system</h4>
+        <p>AS is dynamically typed like JavaScript. Soon AS will get its own compile-time type system allowing for optional static typing.</p>
+
+        <h4>Macros</h4>
+        <pre><code class="hljs">// arrays created with the literal syntax are not objects
+var array=[1, 2, 4]; // returns the length of an AS array: #_array_length(array); // 3</code></pre>
+
+        <pre><code class="hljs">// a simple print function that prints strings and only strings
+function print(string) {
+  // if the value passed is not a string or is not convertable to a byte array, this macro will throw an error
+  spawn byte_array=#_new_byte_array(string);
+  // Macros are usually built-in functions; there are built-in variables like #_os_stdout
+  // #_file_write writes the data of its 2nd argument to the file passed as its 1st argument
+  #_file_write(#_os_stdout, byte_array)
+}
+// As of v0.2, escapes work!
+print("Hello World! from \x1b[1;97mAS\x1b[0m\r\n")</code></pre>
+
+        <pre><code class="hljs">// a #_new_byte_array returns a value of type raw [byte array]
+spawn byte_array = #_new_byte_array()
+// AS operators and keywords cannot carry operations on raw values; only macros can.</code></pre>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="./highlight/highlight.min.js"></script>
+  <script type="module">
+    import markdownIt from "https://cdn.jsdelivr.net/npm/markdown-it@14.1.1/+esm";
+    const md = markdownIt({
+      highlight: function (str, lang) {
+        try {
+          if (lang && hljs.getLanguage(lang)) {
+            return hljs.highlight(str, { language: lang }).value;
+          }
+          return hljs.highlightAuto(str).value;
+        } catch (e) {
+          return '';
+        }
+      }
+    });
+
+    const main = document.getElementById("main");
+    main.querySelectorAll("span.hljs").forEach(span => {
+      // Render markdown inside the span and then run Highlight.js on generated code blocks
+      span.innerHTML = md.render(span.textContent);
+    });
+
+    // Highlight any code blocks produced by markdown-it
+    if (typeof hljs !== 'undefined' && hljs.highlightAll) {
+      hljs.highlightAll();
+    }
+  </script>
+</body>
+
+</html>
